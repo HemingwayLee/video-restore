@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Launcher: concatenate videos (stdlib + ffmpeg only, so no virtualenv needed).
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$ROOT/.venv/bin/python"
+[[ -x "$PY" ]] || PY="$(command -v python3)"
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m video_restore.concat "$@"

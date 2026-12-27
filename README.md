@@ -48,6 +48,20 @@ Useful options:
 * `--encoding-preset` / `--list-encoding-presets`: Lada's encoder presets. The default is
   HEVC on the Apple GPU on macOS and NVENC on NVIDIA.
 
+## Joining cuts
+
+`vconcat` joins two or more videos in order. It needs only `ffmpeg` and does not use the virtualenv.
+
+```bash
+./vconcat VEC-344.cut1.restored.mp4 VEC-344.cut2.restored.mp4 -o VEC-344.mp4
+./vconcat --name VEC-344 -n 2        # cut1..cut2 -> VEC-344.restored.mp4
+./vconcat --name VEC-344 -n 4 --pattern '{name}.cut{i}.mp4' -o VEC-344.mp4
+```
+
+If all inputs have the same codecs, size, frame rate and audio format, the streams are copied
+(fast and lossless). Otherwise, or with `--reencode`, every input is scaled to the first one's
+size and frame rate and re-encoded (`--vcodec`, `--crf`, `--preset`).
+
 ## How the SeedVR2 hook works
 
 Lada's `FrameRestorer` cuts each tracked mosaic into a clip of 256×256 crops (resized and

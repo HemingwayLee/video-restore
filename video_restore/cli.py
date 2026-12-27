@@ -159,6 +159,10 @@ def main(argv: list[str] | None = None) -> None:
 
     refiner = None
     if args.seedvr2 or args.seedvr2_download:
+        # SeedVR2's compatibility shim installs a stub `bitsandbytes` module (no `.optim`) when the
+        # real package is absent. mmengine (used by Lada's BasicVSR++) then sees the stub and crashes
+        # on `bnb.optim`, so import mmengine first while bitsandbytes still raises ImportError.
+        import mmengine.runner  # noqa: F401
         from video_restore.seedvr2_refiner import SeedVR2Options, SeedVR2Refiner
         if args.seedvr2_scale != "auto" and not args.seedvr2_scale.isdigit():
             sys.exit("--seedvr2-scale must be 'auto' or a positive integer")
